@@ -1,0 +1,4 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "cmake.sourceDirectory": "C:/Users/khanm/OneDrive/Documents/GitHub/Digital_Annealer_With_NIOS/tempqiart/software/app"
+}

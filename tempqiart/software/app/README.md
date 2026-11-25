@@ -5,6 +5,7 @@ This directory contains the host transmission script for communicating with the 
 ## Files
 
 - `uart_sender.py`: Python host script that spawns `niosv-shell -r "juart-terminal"` to stream `.mif` memory configurations directly to the FPGA
+- `uart_gui.py`: Tkinter GUI for selecting memory files, starting the same JTAG UART transfer, and viewing Nios output
 - `hello.cpp`: Embedded C++ application running on Nios V
 - `memory_files/`: Directory containing source `.mif` memory initialization files:
   - `h_init_values_28bit.mif` (256 entries used)
@@ -41,6 +42,16 @@ This directory contains the host transmission script for communicating with the 
    ```bash
    python uart_sender.py --serial-port COM3 --baud 115200
    ```
+
+6. **GUI mode**:
+   ```bash
+   python uart_gui.py
+   ```
+   Select the four memory inputs, then click **Connect and Run**. The GUI uses
+   the same binary handshake and grouped QUBO acknowledgements as
+   `uart_test_simple.py`. Tkinter is included with standard Python
+   installations; the Intel JTAG UART library and its native Intel tools are
+   still required for hardware communication.
 
 ## Communication Protocol
 
