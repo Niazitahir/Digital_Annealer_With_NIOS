@@ -1,0 +1,12 @@
+key,value
+original_size,1024
+compressed_shape,1024x256
+minimum_selected_magnitude,0.9226143403327569
+maximum_discarded_magnitude,79.59065901204059
+retained_directed_addresses,262100
+original_directed_non_diagonal_addresses,1047552
+discarded_behavior,unmapped addresses return 0
+selection_rule,capacity-aware descending magnitude symmetric selection
+mask_storage_bits_per_row,1024
+packed_weights_per_row,256
+random_seed,20261206

@@ -6,6 +6,8 @@ This directory contains the host transmission script for communicating with the 
 
 - `uart_sender.py`: Python host script that spawns `niosv-shell -r "juart-terminal"` to stream `.mif` memory configurations directly to the FPGA
 - `uart_gui.py`: Tkinter GUI for selecting memory files, starting the same JTAG UART transfer, and viewing Nios output
+- `csv_to_mif.py`: Converts dense structure CSV files into the fixed MIF layout consumed by the GUI
+- `test_csv_to_mif.py`: Standard-library unit tests for CSV parsing, signed values, state packing, and QUBO bank mapping
 - `hello.cpp`: Embedded C++ application running on Nios V
 - `memory_files/`: Directory containing source `.mif` memory initialization files:
   - `h_init_values_28bit.mif` (256 entries used)
@@ -52,6 +54,39 @@ This directory contains the host transmission script for communicating with the 
    `uart_test_simple.py`. Tkinter is included with standard Python
    installations; the Intel JTAG UART library and its native Intel tools are
    still required for hardware communication.
+
+7. **Generate GUI MIF files from structure CSVs**:
+   ```bash
+   python csv_to_mif.py path\to\structure_csvs --output-dir path\to\generated_memory
+   ```
+
+   The input directory must contain these dense numeric CSV files:
+
+   - `init_h.csv`: 1 to 2048 signed 28-bit values
+   - `hyper_params.csv`: 1 to 32 signed/raw 32-bit values
+   - `state_ram.csv`: up to 64 32-bit words, exactly 2048 state bits, or one
+     raw 2048-bit value
+   - `qubo_matrix.csv`: up to 2048 rows by 1024 columns
+
+   A single optional text header row is allowed. Values can be decimal,
+   `0x`-prefixed hexadecimal, or `0b`-prefixed binary. Short vectors and
+   matrices are zero-padded to the hardware dimensions. Signed values are
+   encoded as two's complement at their destination width.
+
+   QUBO row `i` is the 1024-column weight row for logical engine `i`. Rows
+   0-1023 are written to the low half of banks 0-1023, while rows 1024-2047
+   are written to the high half. The script generates:
+
+   - `h_init_values_28bit.mif`
+   - `hyper_p_init_values_32bit.mif`
+   - `state_ram.mif`
+   - `sym_mtrix_bank/sym_matrix_bank_0000.mif` through
+     `sym_matrix_bank_1023.mif`
+
+   In the GUI, select the three generated files directly and select the
+   generated `sym_mtrix_bank` directory as the QUBO bank directory. Longer
+   descriptive input filenames are also accepted; run
+   `python csv_to_mif.py --help` to see the explicit file override options.
 
 ## Communication Protocol
 

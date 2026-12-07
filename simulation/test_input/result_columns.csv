@@ -1,0 +1,1 @@
+run,tabu_depth_index,start_index,tabu_depth,kind,one_probability,starting_active_one_count,instance_dir,active_variable_count,engine_size,formulation,max_iterations,batch_seed,hardware_random_seed,hardware_random_seed_hex,starting_state_hex,global_min_known,best_trial,best_state_hex,ising_energy,hovering_energy,status

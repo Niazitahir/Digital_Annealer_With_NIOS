@@ -1,0 +1,9 @@
+source_matrix=2048x2048
+folded_storage_source=2048 rows x 1024 stored columns
+compressed_shape=2048x256
+selected_weights_per_row_limit=128
+mapping=256 fixed original-column tags compared in parallel
+fpga_active_variable_count=1990
+retained_directed_weights=200210
+dropped_directed_weights=34592
+maximum_nonzero_weights_per_expanded_row=242
